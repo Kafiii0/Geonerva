@@ -1,0 +1,86 @@
+{
+  "type": "FeatureCollection",
+  "name": "merapi_study_shelters",
+  "metadata": {
+    "study_area": "Merapi",
+    "data_status": "SKENARIO STUDI SINTETIS (MENUNGGU KONFIRMASI KAPASITAS BPBD)",
+    "version": "1.0.0"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "SH-PAKEM-01",
+        "name": "Barak Pengungsian Pakem",
+        "node_id": "N-PAKEM",
+        "district": "Pakem, Sleman",
+        "capacity": 450,
+        "verified_status": "Skenario Studi (Perlu Verifikasi BPBD)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [110.4188, -7.6675]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "SH-WUKIRSARI-02",
+        "name": "Barak Pengungsian Wukirsari",
+        "node_id": "N-WUKIRSARI",
+        "district": "Cangkringan, Sleman",
+        "capacity": 350,
+        "verified_status": "Skenario Studi (Perlu Verifikasi BPBD)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [110.4585, -7.6610]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "SH-SLEMAN-03",
+        "name": "GOR Posko Utama Sleman",
+        "node_id": "N-SLEMAN",
+        "district": "Sleman",
+        "capacity": 900,
+        "verified_status": "Skenario Studi (Perlu Verifikasi BPBD)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [110.3490, -7.6975]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "SH-KEMALANG-04",
+        "name": "Posko Pengungsian Kemalang",
+        "node_id": "N-KEMALANG",
+        "district": "Kemalang, Klaten",
+        "capacity": 400,
+        "verified_status": "Skenario Studi (Perlu Verifikasi BPBD)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [110.5250, -7.6455]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "SH-CEPOGO-05",
+        "name": "Posko Pengungsian Cepogo",
+        "node_id": "N-CEPOGO",
+        "district": "Cepogo, Boyolali",
+        "capacity": 380,
+        "verified_status": "Skenario Studi (Perlu Verifikasi BPBD)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [110.5480, -7.5190]
+      }
+    }
+  ]
+}

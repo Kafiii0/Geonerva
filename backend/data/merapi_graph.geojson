@@ -1,0 +1,348 @@
+{
+  "type": "FeatureCollection",
+  "name": "merapi_study_road_network",
+  "metadata": {
+    "study_area": "Merapi",
+    "data_status": "SKENARIO STUDI SINTETIS (REFERENSI GEOGRAFIS OSM MERAPI, MENUNGGU VERIFIKASI BPBD)",
+    "version": "1.0.0",
+    "crs": "EPSG:4326"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E-KALIURANG-1",
+        "name": "Jl. Kaliurang Atas (Kinahrejo - Kaliurang)",
+        "from_node": "N-KINAHREJO",
+        "to_node": "N-KALIURANG",
+        "road_class": "secondary",
+        "length_m": 3200,
+        "travel_time_min": 7.5,
+        "risk_score": 0.85,
+        "accessibility_barrier": 0.35,
+        "density_score": 0.45,
+        "in_hazard_zone": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [110.4485, -7.5835],
+          [110.4365, -7.5945],
+          [110.4275, -7.5998]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E-KALIURANG-2",
+        "name": "Jl. Kaliurang (Kaliurang - Pakem)",
+        "from_node": "N-KALIURANG",
+        "to_node": "N-PAKEM",
+        "road_class": "primary",
+        "length_m": 7800,
+        "travel_time_min": 12.0,
+        "risk_score": 0.30,
+        "accessibility_barrier": 0.15,
+        "density_score": 0.60,
+        "in_hazard_zone": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [110.4275, -7.5998],
+          [110.4220, -7.6320],
+          [110.4188, -7.6675]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E-PAKEM-SLEMAN",
+        "name": "Jl. Pakem - Sleman",
+        "from_node": "N-PAKEM",
+        "to_node": "N-SLEMAN",
+        "road_class": "primary",
+        "length_m": 8400,
+        "travel_time_min": 13.0,
+        "risk_score": 0.10,
+        "accessibility_barrier": 0.10,
+        "density_score": 0.55,
+        "in_hazard_zone": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [110.4188, -7.6675],
+          [110.3820, -7.6810],
+          [110.3490, -7.6975]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E-KEPUHARJO-1",
+        "name": "Koridor Evakuasi Kepuharjo - Cangkringan",
+        "from_node": "N-KINAHREJO",
+        "to_node": "N-KEPUHARJO",
+        "road_class": "tertiary",
+        "length_m": 3600,
+        "travel_time_min": 8.5,
+        "risk_score": 0.80,
+        "accessibility_barrier": 0.40,
+        "density_score": 0.35,
+        "in_hazard_zone": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [110.4485, -7.5835],
+          [110.4550, -7.6010],
+          [110.4615, -7.6195]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E-CANGKRINGAN-1",
+        "name": "Jl. Cangkringan (Kepuharjo - Wukirsari)",
+        "from_node": "N-KEPUHARJO",
+        "to_node": "N-WUKIRSARI",
+        "road_class": "secondary",
+        "length_m": 4900,
+        "travel_time_min": 9.0,
+        "risk_score": 0.35,
+        "accessibility_barrier": 0.20,
+        "density_score": 0.45,
+        "in_hazard_zone": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [110.4615, -7.6195],
+          [110.4600, -7.6410],
+          [110.4585, -7.6610]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E-WUKIRSARI-PAKEM",
+        "name": "Jl. Pakem - Cangkringan",
+        "from_node": "N-WUKIRSARI",
+        "to_node": "N-PAKEM",
+        "road_class": "secondary",
+        "length_m": 4400,
+        "travel_time_min": 8.0,
+        "risk_score": 0.20,
+        "accessibility_barrier": 0.15,
+        "density_score": 0.40,
+        "in_hazard_zone": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [110.4585, -7.6610],
+          [110.4390, -7.6645],
+          [110.4188, -7.6675]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E-GLAGAHARJO-1",
+        "name": "Koridor Glagaharjo - Umbulharjo",
+        "from_node": "N-GLAGAHARJO",
+        "to_node": "N-KEPUHARJO",
+        "road_class": "tertiary",
+        "length_m": 3100,
+        "travel_time_min": 7.0,
+        "risk_score": 0.70,
+        "accessibility_barrier": 0.30,
+        "density_score": 0.30,
+        "in_hazard_zone": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [110.4830, -7.6025],
+          [110.4720, -7.6115],
+          [110.4615, -7.6195]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E-KEMALANG-1",
+        "name": "Jl. Kemalang (Glagaharjo - Kemalang)",
+        "from_node": "N-GLAGAHARJO",
+        "to_node": "N-KEMALANG",
+        "road_class": "secondary",
+        "length_m": 6200,
+        "travel_time_min": 11.5,
+        "risk_score": 0.45,
+        "accessibility_barrier": 0.25,
+        "density_score": 0.35,
+        "in_hazard_zone": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [110.4830, -7.6025],
+          [110.5050, -7.6240],
+          [110.5250, -7.6455]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E-TURI-1",
+        "name": "Jl. Turi - Kaliurang Barat",
+        "from_node": "N-KALIURANG",
+        "to_node": "N-TURI",
+        "road_class": "secondary",
+        "length_m": 6800,
+        "travel_time_min": 12.5,
+        "risk_score": 0.25,
+        "accessibility_barrier": 0.20,
+        "density_score": 0.35,
+        "in_hazard_zone": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [110.4275, -7.5998],
+          [110.4025, -7.6250],
+          [110.3765, -7.6485]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E-TURI-SLEMAN",
+        "name": "Jl. Turi - Sleman",
+        "from_node": "N-TURI",
+        "to_node": "N-SLEMAN",
+        "road_class": "secondary",
+        "length_m": 6100,
+        "travel_time_min": 10.5,
+        "risk_score": 0.10,
+        "accessibility_barrier": 0.10,
+        "density_score": 0.45,
+        "in_hazard_zone": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [110.3765, -7.6485],
+          [110.3620, -7.6740],
+          [110.3490, -7.6975]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E-SRUMBUNG-1",
+        "name": "Jl. Srumbung - Turi",
+        "from_node": "N-SRUMBUNG",
+        "to_node": "N-TURI",
+        "road_class": "secondary",
+        "length_m": 8200,
+        "travel_time_min": 14.0,
+        "risk_score": 0.30,
+        "accessibility_barrier": 0.25,
+        "density_score": 0.30,
+        "in_hazard_zone": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [110.3430, -7.5890],
+          [110.3595, -7.6185],
+          [110.3765, -7.6485]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E-DUKUN-SRUMBUNG",
+        "name": "Jl. Dukun - Srumbung",
+        "from_node": "N-DUKUN",
+        "to_node": "N-SRUMBUNG",
+        "road_class": "secondary",
+        "length_m": 5400,
+        "travel_time_min": 10.0,
+        "risk_score": 0.40,
+        "accessibility_barrier": 0.25,
+        "density_score": 0.35,
+        "in_hazard_zone": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [110.3485, -7.5425],
+          [110.3455, -7.5655],
+          [110.3430, -7.5890]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E-SELO-BOYOLALI",
+        "name": "Jl. Solo - Selo (Sisi Utara)",
+        "from_node": "N-SELO",
+        "to_node": "N-CEPOGO",
+        "road_class": "primary",
+        "length_m": 9600,
+        "travel_time_min": 17.5,
+        "risk_score": 0.35,
+        "accessibility_barrier": 0.30,
+        "density_score": 0.25,
+        "in_hazard_zone": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [110.4535, -7.4980],
+          [110.5020, -7.5080],
+          [110.5480, -7.5190]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E-SELO-DUKUN",
+        "name": "Jl. Selo - Ketep - Dukun",
+        "from_node": "N-SELO",
+        "to_node": "N-DUKUN",
+        "road_class": "secondary",
+        "length_m": 12400,
+        "travel_time_min": 22.0,
+        "risk_score": 0.40,
+        "accessibility_barrier": 0.35,
+        "density_score": 0.20,
+        "in_hazard_zone": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [110.4535, -7.4980],
+          [110.3980, -7.5180],
+          [110.3485, -7.5425]
+        ]
+      }
+    }
+  ]
+}
