@@ -114,7 +114,9 @@ export function MerapiMap({
   flyTrigger
 }: MerapiMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const windCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
+  const mapLoadedRef = useRef<boolean>(false);
   const [basemapMode, setBasemapMode] = useState<"satellite" | "street">("satellite");
   const [wmsLayer, setWmsLayer] = useState<string>("off");
   const onSelectRef = useRef(onSelectVolcano);
@@ -184,6 +186,9 @@ export function MerapiMap({
     });
 
     map.addControl(new maplibregl.NavigationControl(), "bottom-right");
+    map.on("load", () => {
+      mapLoadedRef.current = true;
+    });
     map.on("click", (event) => {
       if (!pickModeRef.current) return;
       onPickOriginRef.current([event.lngLat.lng, event.lngLat.lat]);
@@ -191,6 +196,7 @@ export function MerapiMap({
     mapRef.current = map;
 
     return () => {
+      mapLoadedRef.current = false;
       map.remove();
       mapRef.current = null;
     };
@@ -319,10 +325,11 @@ export function MerapiMap({
       : null;
 
     const ringCenter = selectedCenter;
+    const hideSyntheticRings = wmsLayer !== "off";
     const radiusGeoJson: GeoJSON.FeatureCollection = {
       type: "FeatureCollection",
       features:
-        ringCenter && hazardRadiusKm
+        ringCenter && hazardRadiusKm && !hideSyntheticRings && !showImpactSim
           ? [buildCirclePolygon(ringCenter, hazardRadiusKm)]
           : []
     };
@@ -331,19 +338,19 @@ export function MerapiMap({
     const impactSimGeoJson: GeoJSON.FeatureCollection = {
       type: "FeatureCollection",
       features:
-        ringCenter && showImpactSim
+        ringCenter && showImpactSim && !hideSyntheticRings
           ? [
               {
                 ...buildCirclePolygon(ringCenter, Number((baseR * 4.5).toFixed(1))),
-                properties: { tier: "low", color: "#D97706", opacity: 0.09 }
+                properties: { tier: "low", color: "#D97706", opacity: 0.08 }
               },
               {
                 ...buildCirclePolygon(ringCenter, Number((baseR * 2.2).toFixed(1))),
-                properties: { tier: "medium", color: "#EA580C", opacity: 0.14 }
+                properties: { tier: "medium", color: "#EA580C", opacity: 0.13 }
               },
               {
                 ...buildCirclePolygon(ringCenter, Number(baseR.toFixed(1))),
-                properties: { tier: "high", color: "#DC2626", opacity: 0.24 }
+                properties: { tier: "high", color: "#DC2626", opacity: 0.22 }
               }
             ]
           : []
@@ -530,13 +537,13 @@ export function MerapiMap({
           id: "wind-dispersion-fill",
           type: "fill",
           source: "wind-dispersion-sector",
-          paint: { "fill-color": "#0284C7", "fill-opacity": 0.14 }
+          paint: { "fill-color": "#38BDF8", "fill-opacity": 0.06 }
         });
         map.addLayer({
           id: "wind-dispersion-outline",
           type: "line",
           source: "wind-dispersion-sector",
-          paint: { "line-color": "#0284C7", "line-width": 1.3, "line-dasharray": [2, 2] }
+          paint: { "line-color": "#38BDF8", "line-width": 1.1, "line-opacity": 0.32, "line-dasharray": [2, 3] }
         });
       }
 
@@ -772,12 +779,30 @@ export function MerapiMap({
           map.getCanvas().style.cursor = "";
         });
       }
+
+      const topOrder = [
+        "blocked-evac-route-line",
+        "live-evac-route-casing",
+        "live-evac-route-line",
+        "picked-origin-point",
+        "live-dest-point",
+        "recommended-shelters-points",
+        "magma-volcanoes-point"
+      ];
+      for (const layerId of topOrder) {
+        if (map.getLayer(layerId)) {
+          map.moveLayer(layerId);
+        }
+      }
     };
 
-    if (map.isStyleLoaded()) {
+    if (mapLoadedRef.current) {
       syncLayers();
     } else {
-      map.once("load", syncLayers);
+      map.once("load", () => {
+        mapLoadedRef.current = true;
+        syncLayers();
+      });
     }
 
     if (liveRouteGeoJson?.features?.length) {
@@ -838,6 +863,96 @@ export function MerapiMap({
     }
   }, [basemapMode]);
 
+  useEffect(() => {
+    const canvas = windCanvasRef.current;
+    const map = mapRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const windDeg = weather && !weather.is_fallback ? weather.wind_direction_deg : null;
+    const windSpeedKmh = weather && !weather.is_fallback ? weather.wind_speed_kmh : 0;
+
+    if (!selectedCenter || windDeg == null) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
+
+    const downwindRad = (((windDeg + 180) % 360) * Math.PI) / 180;
+    const speedPx = Math.min(3.4, Math.max(0.9, (windSpeedKmh || 4) * 0.16));
+
+    type Particle = {
+      dist: number;
+      angleOffset: number;
+      maxDist: number;
+      len: number;
+      alpha: number;
+    };
+
+    const particles: Particle[] = Array.from({ length: 44 }, (_, i) => ({
+      dist: (i / 44) * 210,
+      angleOffset: ((Math.random() - 0.5) * 76 * Math.PI) / 180,
+      maxDist: 140 + Math.random() * 90,
+      len: 14 + Math.random() * 14,
+      alpha: 0.45 + Math.random() * 0.45
+    }));
+
+    let rafId = 0;
+
+    const renderFrame = () => {
+      const parent = canvas.parentElement;
+      if (parent && (canvas.width !== parent.clientWidth || canvas.height !== parent.clientHeight)) {
+        canvas.width = parent.clientWidth;
+        canvas.height = parent.clientHeight;
+      }
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (map) {
+        const pt = map.project(selectedCenter);
+        const zoomScale = Math.min(1.4, Math.max(0.45, (map.getZoom() - 7) / 4.5));
+
+        for (const p of particles) {
+          p.dist += speedPx;
+          if (p.dist > p.maxDist) {
+            p.dist = 4 + Math.random() * 14;
+            p.angleOffset = ((Math.random() - 0.5) * 76 * Math.PI) / 180;
+          }
+
+          const theta = downwindRad + p.angleOffset;
+          const vx = Math.sin(theta);
+          const vy = -Math.cos(theta);
+
+          const headDist = p.dist * zoomScale;
+          const tailDist = Math.max(0, headDist - p.len * zoomScale);
+
+          const x1 = pt.x + vx * tailDist;
+          const y1 = pt.y + vy * tailDist;
+          const x2 = pt.x + vx * headDist;
+          const y2 = pt.y + vy * headDist;
+
+          const fade = Math.sin((p.dist / p.maxDist) * Math.PI);
+          const grad = ctx.createLinearGradient(x1, y1, x2, y2);
+          grad.addColorStop(0, "rgba(186, 230, 253, 0)");
+          grad.addColorStop(1, `rgba(224, 242, 254, ${(p.alpha * fade).toFixed(2)})`);
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 2;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        }
+      }
+
+      rafId = window.requestAnimationFrame(renderFrame);
+    };
+
+    rafId = window.requestAnimationFrame(renderFrame);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [selectedCenter, weather]);
+
   const resetIndonesiaView = () => {
     mapRef.current?.flyTo({ center: [117.5, -2.4], zoom: 4.3, duration: 800 });
   };
@@ -845,6 +960,7 @@ export function MerapiMap({
   return (
     <div className="map-stage">
       <div ref={containerRef} className="map-canvas" aria-label="Peta gunung api dan gempa Indonesia" />
+      <canvas ref={windCanvasRef} className="wind-canvas" aria-hidden="true" />
 
       <div className="map-hud-bottom">
         <div className="hud-strip">
