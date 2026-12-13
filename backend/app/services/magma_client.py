@@ -375,7 +375,6 @@ class MagmaService:
         return token
 
     def _normalize_upstream_payload(self, raw: dict[str, Any], fetched_at: datetime) -> MagmaStatusResponse:
-        # Format resmi MAGMA v2 VAR: {"data": [{"gunung_api": {...}, "laporan_terakhir": {...}}]}
         data_field = raw.get("data")
         if isinstance(data_field, list) and data_field and isinstance(data_field[0], dict) and "gunung_api" in data_field[0]:
             entry = data_field[0]
@@ -740,7 +739,6 @@ class MagmaService:
         path = self.settings.magma_api_latest_path
         code = (volcano_code or self.settings.magma_volcano_code).upper()
         if "/api/v2/volcano/var" in path:
-            # Peta cepat jika caller masih memakai nama lengkap seperti MERAPI -> MER
             if len(code) > 3:
                 cached_dir = self._load_directory_cache()
                 match = next(

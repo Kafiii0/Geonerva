@@ -121,7 +121,6 @@ class NervaRiskService:
                     available_weight += w
                     raw_sum += w * float(val)
 
-            # Normalisasi ulang hanya atas bobot faktor yang tersedia bila ada data hilang.
             score = round(raw_sum / available_weight, 4) if available_weight > 0 else 0.0
             completeness = round(available_weight, 4)
 
@@ -193,8 +192,6 @@ class NervaRiskService:
             str(k): float(v) for k, v in meta.get("weights", {}).items()
         }
 
-        # Hitung skor kerentanan deterministik untuk 4 sektor lereng gunung terpilih
-        # berdasarkan level aktivitas MAGMA, radius bahaya, arah angin, dan curah hujan.
         rank_base = min(1.0, max(0.2, alert_rank / 4.0))
         radius_factor = min(1.0, max(0.25, hazard_radius_km / 6.0))
         rain_factor = min(1.0, (precipitation_mm or 0.0) / 10.0)
@@ -210,7 +207,6 @@ class NervaRiskService:
         for idx, (sec_id, sec_name, sec_deg) in enumerate(sectors):
             wind_exposure = 0.35
             if wind_direction_deg is not None:
-                # Angin bertiup DARI wind_direction_deg menuju (wind_direction_deg + 180) % 360
                 downwind = (wind_direction_deg + 180.0) % 360.0
                 diff = abs(((sec_deg - downwind + 180.0) % 360.0) - 180.0)
                 wind_exposure = round(max(0.2, 1.0 - (diff / 180.0) * 0.75), 3)

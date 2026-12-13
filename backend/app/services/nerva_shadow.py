@@ -129,7 +129,6 @@ class NervaShadowService:
         shelters = active_store.get_summary()["shelters"]
         shelter_nodes = {str(s["node_id"]) for s in shelters}
 
-        # Simpul terisolasi adalah simpul yang tidak lagi terhubung ke simpul pengungsian mana pun.
         nodes_reaching_shelter_after: set[str] = set()
         for comp in components_after_list:
             comp_set = set(comp)

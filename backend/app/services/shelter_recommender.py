@@ -69,7 +69,6 @@ async def recommend_shelter_sites(
     target_sites = max(1, min(len(directions), math.ceil(estimated_evacuees / 400)))
 
     async with httpx.AsyncClient(timeout=10.0) as client:
-        # Snap titik lereng untuk estimasi waktu tempuh
         slope_coords = (slope_lon, slope_lat)
         try:
             s_res = await client.get(

@@ -24,7 +24,6 @@ def _test_settings(tmp_path: Path) -> Settings:
 def test_nerva_shelter_respects_capacity_and_reports_unmet(tmp_path: Path) -> None:
     app = create_app(_test_settings(tmp_path))
     with TestClient(app) as client:
-        # Skenario memutus N-KINAHREJO dari seluruh pengungsian + permintaan berlebih di N-PAKEM
         res = client.post(
             "/api/shelters/allocate",
             json={

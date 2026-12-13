@@ -116,7 +116,7 @@ export function MerapiMap({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const [basemapMode, setBasemapMode] = useState<"satellite" | "street">("satellite");
-  const [showMagmaWms, setShowMagmaWms] = useState<boolean>(false);
+  const [wmsLayer, setWmsLayer] = useState<string>("off");
   const onSelectRef = useRef(onSelectVolcano);
   onSelectRef.current = onSelectVolcano;
   const pickModeRef = useRef(pickOriginMode);
@@ -436,28 +436,30 @@ export function MerapiMap({
         });
       }
 
-      if (!map.getSource("magma-wms-zonasi")) {
+      const wmsSourceId = "magma-wms-zonasi";
+      const wmsLayerId = "magma-wms-zonasi-layer";
+      if (map.getLayer(wmsLayerId)) {
+        map.removeLayer(wmsLayerId);
+      }
+      if (map.getSource(wmsSourceId)) {
+        map.removeSource(wmsSourceId);
+      }
+      if (wmsLayer !== "off") {
         const apiBase = ((import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "").replace(/\/$/, "");
-        map.addSource("magma-wms-zonasi", {
+        map.addSource(wmsSourceId, {
           type: "raster",
-          tiles: [`${apiBase}/api/magma/wms?bbox={bbox-epsg-3857}&layers=stakeholder_pvmbg:Jabar_Zonasi`],
-          tileSize: 256
+          tiles: [`${apiBase}/api/magma/wms?bbox={bbox-epsg-3857}&layers=${encodeURIComponent(wmsLayer)}`],
+          tileSize: 256,
+          attribution: "MAGMA Indonesia, PVMBG"
         });
         map.addLayer(
           {
-            id: "magma-wms-zonasi-layer",
+            id: wmsLayerId,
             type: "raster",
-            source: "magma-wms-zonasi",
-            paint: { "raster-opacity": 0.65 },
-            layout: { visibility: showMagmaWms ? "visible" : "none" }
+            source: wmsSourceId,
+            paint: { "raster-opacity": 0.65 }
           },
           "live-evac-route-casing"
-        );
-      } else if (map.getLayer("magma-wms-zonasi-layer")) {
-        map.setLayoutProperty(
-          "magma-wms-zonasi-layer",
-          "visibility",
-          showMagmaWms ? "visible" : "none"
         );
       }
 
@@ -812,7 +814,7 @@ export function MerapiMap({
     bmkg,
     weather,
     firms,
-    showMagmaWms
+    wmsLayer
   ]);
 
   useEffect(() => {
@@ -858,14 +860,26 @@ export function MerapiMap({
           >
             {basemapMode === "satellite" ? "Satelit" : "Jalan"}
           </button>
-          <button
-            type="button"
-            className="btn-text"
-            onClick={() => setShowMagmaWms((prev) => !prev)}
-            style={{ color: showMagmaWms ? "var(--accent-teal)" : "var(--text-muted)" }}
+          <select
+            aria-label="Pilih lapisan zonasi PVMBG"
+            value={wmsLayer}
+            onChange={(e) => setWmsLayer(e.target.value)}
+            style={{
+              border: "none",
+              background: "transparent",
+              fontSize: 12,
+              fontWeight: 600,
+              color: wmsLayer !== "off" ? "var(--accent-teal)" : "var(--text-muted)",
+              cursor: "pointer",
+              outline: "none"
+            }}
           >
-            Zonasi
-          </button>
+            <option value="off">Zonasi: Mati</option>
+            <option value="pmbgi:KRB_GA_2023_KSP">KRB Gunungapi</option>
+            <option value="pmbgi:ga_rek">Zona Rekomendasi</option>
+            <option value="pmbgi:zkgt_indonesia">Gerakan Tanah</option>
+            <option value="pmbgi:krb_gempa_bumi_indonesia">KRB Gempa</option>
+          </select>
           {weather && !weather.is_fallback ? (
             <span>
               Angin <strong>{weather.wind_speed_kmh} km/j</strong>

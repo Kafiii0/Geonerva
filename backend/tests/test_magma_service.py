@@ -76,7 +76,6 @@ async def test_magma_official_cache_preserved_on_upstream_failure(tmp_path: Path
         assert first.stale is False
         assert first.is_simulation_fallback is False
 
-        # Simulasi melewati window polling agar request kedua memanggil upstream yang gagal
         service._last_upstream_attempt = None
         second = await service.get_latest(force_refresh=True)
         assert second.summary == "Aktivitas vulkanik masih tinggi."

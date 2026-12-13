@@ -16,7 +16,6 @@ function drawVolcanoIcon(fillColor: string, craterColor: string, size = 56): Ima
   const cx = size / 2;
   const cy = size / 2;
 
-  // White badge backdrop for crisp contrast on light map
   ctx.beginPath();
   ctx.arc(cx, cy, size * 0.44, 0, Math.PI * 2);
   ctx.fillStyle = "#FFFFFF";
@@ -25,7 +24,6 @@ function drawVolcanoIcon(fillColor: string, craterColor: string, size = 56): Ima
   ctx.strokeStyle = fillColor;
   ctx.stroke();
 
-  // Mountain cone with flat crater top
   ctx.beginPath();
   ctx.moveTo(cx - size * 0.25, cy + size * 0.2);
   ctx.lineTo(cx - size * 0.08, cy - size * 0.08);
@@ -35,7 +33,6 @@ function drawVolcanoIcon(fillColor: string, craterColor: string, size = 56): Ima
   ctx.fillStyle = fillColor;
   ctx.fill();
 
-  // Crater glow / plume arc above summit
   ctx.beginPath();
   ctx.arc(cx, cy - size * 0.16, size * 0.075, 0, Math.PI * 2);
   ctx.fillStyle = craterColor;
@@ -56,7 +53,6 @@ function drawQuakeIcon(size = 52): ImageData {
   const cx = size / 2;
   const cy = size / 2;
 
-  // Outer seismic wave ring
   ctx.beginPath();
   ctx.arc(cx, cy, size * 0.4, 0, Math.PI * 2);
   ctx.fillStyle = "rgba(37, 99, 235, 0.14)";
@@ -65,14 +61,12 @@ function drawQuakeIcon(size = 52): ImageData {
   ctx.strokeStyle = "#2563EB";
   ctx.stroke();
 
-  // Inner wave ring
   ctx.beginPath();
   ctx.arc(cx, cy, size * 0.25, 0, Math.PI * 2);
   ctx.lineWidth = 2.2;
   ctx.strokeStyle = "#1D4ED8";
   ctx.stroke();
 
-  // Sharp epicenter diamond
   const d = size * 0.13;
   ctx.beginPath();
   ctx.moveTo(cx, cy - d);
@@ -94,7 +88,6 @@ function drawShelterIcon(size = 52): ImageData {
   const cx = size / 2;
   const cy = size / 2;
 
-  // Rounded badge
   ctx.beginPath();
   ctx.arc(cx, cy, size * 0.42, 0, Math.PI * 2);
   ctx.fillStyle = "#0F766E";
@@ -103,7 +96,6 @@ function drawShelterIcon(size = 52): ImageData {
   ctx.strokeStyle = "#FFFFFF";
   ctx.stroke();
 
-  // Shelter tent / roof
   ctx.beginPath();
   ctx.moveTo(cx, cy - size * 0.18);
   ctx.lineTo(cx + size * 0.21, cy + size * 0.14);
@@ -112,7 +104,6 @@ function drawShelterIcon(size = 52): ImageData {
   ctx.fillStyle = "#FFFFFF";
   ctx.fill();
 
-  // Doorway notch
   ctx.beginPath();
   ctx.moveTo(cx, cy - size * 0.01);
   ctx.lineTo(cx + size * 0.06, cy + size * 0.14);

@@ -145,7 +145,7 @@ async def get_location_awareness(
 @router.get("/magma/wms")
 async def proxy_magma_wms(
     bbox: str = Query(...),
-    layers: str = Query(default="stakeholder_pvmbg:Jabar_Zonasi"),
+    layers: str = Query(default="pmbgi:KRB_GA_2023_KSP"),
     width: int = Query(default=256, ge=64, le=1024),
     height: int = Query(default=256, ge=64, le=1024),
     magma_hub: MagmaHubService = Depends(get_magma_hub),

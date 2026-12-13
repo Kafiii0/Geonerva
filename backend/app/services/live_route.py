@@ -87,7 +87,6 @@ async def compute_live_osrm_route(
     exclude_destinations: list[str] | None = None,
 ) -> LiveRouteResponse:
     async with httpx.AsyncClient(timeout=10.0) as client:
-        # Snap titik awal ke jalan darat terdekat
         try:
             near_res = await client.get(
                 f"{OSRM_BASE_URL}/nearest/v1/driving/{origin_lon},{origin_lat}",
@@ -103,7 +102,6 @@ async def compute_live_osrm_route(
                 reason="Titik awal tidak terhubung ke jaringan jalan darat.",
             )
 
-        # Jika snap ke jalan terlalu jauh (> 15 km), kemungkinan titik berada di laut/pulau terpencil
         if _haversine_km(origin_lat, origin_lon, snapped_lat, snapped_lon) > 15.0:
             return LiveRouteResponse(
                 feasible=False,
@@ -112,7 +110,6 @@ async def compute_live_osrm_route(
 
         origin_dist_km = _haversine_km(volcano_lat, volcano_lon, snapped_lat, snapped_lon)
         min_safe_dist_km = max((hazard_radius_km or 4.0) + 2.0, origin_dist_km + 2.5)
-        # Batasi arah keluar berdasarkan vektor menjauhi gunung dari titik awal
         outward_bearing = (
             math.degrees(
                 math.atan2(
@@ -133,8 +130,6 @@ async def compute_live_osrm_route(
                 if d.label.strip().lower() not in excluded:
                     candidates.append((d.lat, d.lon, d.label))
             if not candidates:
-                # Jika hanya ada 1 barak dan jalurnya disimulasikan putus, cari rute alternatif OSRM (routes[1])
-                # atau titik keluar aman ke arah lain di luar radius bahaya.
                 use_alt_route_index = 1
                 using_explicit_dest = False
                 candidates.append((destinations[0].lat, destinations[0].lon, destinations[0].label))
@@ -221,7 +216,6 @@ async def compute_live_osrm_route(
                 reason="Tidak ditemukan rute jalan darat menuju titik barak dari lokasi ini.",
             )
 
-        # Prioritaskan jalan bernama dengan rasio putar balik minimal agar tidak memutar naik lagi
         direct_candidates = [v for v in valid if v["detour_ratio"] <= 1.85]
         pool = direct_candidates if direct_candidates else valid
         best = min(pool, key=lambda x: (not x["has_road_name"], x["duration"]))

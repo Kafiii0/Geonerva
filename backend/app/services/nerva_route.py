@@ -9,7 +9,6 @@ from app.models.nerva import MobilityProfile, RouteComparison, RouteResponse
 from app.storage.study_data import StudyAreaStore
 
 PROFILE_WEIGHTS: dict[MobilityProfile, tuple[float, float, float, float]] = {
-    # (alpha=waktu, beta=risiko, gamma=hambatan_aksesibilitas, delta=kepadatan)
     "umum": (0.45, 0.30, 0.15, 0.10),
     "lansia_disabilitas": (0.25, 0.25, 0.40, 0.10),
     "kendaraan_evakuasi": (0.40, 0.25, 0.15, 0.20),
@@ -132,7 +131,6 @@ class NervaRouteService:
             (float(d.get("length_m", 1.0)) for _, _, d in constrained.edges(data=True)),
             default=1.0,
         )
-        # Skala heuristik tetap admissible terhadap weighted_cost minimum.
         min_cost_per_m = min(
             (
                 float(d.get("weighted_cost", 1e-6)) / max(float(d.get("length_m", 1.0)), 1.0)

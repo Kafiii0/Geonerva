@@ -196,7 +196,6 @@ class VolcanoNetworkStore:
                 if z_id in snapped and p_id in snapped:
                     pairs.append((z_id, p_id, True))
 
-            # Hubungkan antar posko agar tersedia rute alternatif
             posko_ids = [f"POSKO-{d}" for d, _ in bearings if f"POSKO-{d}" in snapped]
             for i in range(len(posko_ids)):
                 u = posko_ids[i]
@@ -204,7 +203,6 @@ class VolcanoNetworkStore:
                 if u != v:
                     pairs.append((u, v, False))
 
-            # Hubungkan juga zona dalam ke posko tetangga
             for i, (d, _) in enumerate(bearings):
                 z_id = f"Z-{d}"
                 next_d = bearings[(i + 1) % len(bearings)][0]

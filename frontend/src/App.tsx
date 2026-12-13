@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { LandingPage } from "./components/LandingPage";
 import { MerapiMap } from "./components/MerapiMap";
 import type {
   BmkgEarthquakeResponse,
@@ -144,6 +145,7 @@ function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): nu
 }
 
 export function App() {
+  const [showLanding, setShowLanding] = useState<boolean>(true);
   const [activeTab, setActiveTab] = useState<SidebarTab>("status");
   const [drawerOpen, setDrawerOpen] = useState<boolean>(true);
   const [directory, setDirectory] = useState<VolcanoDirectoryResponse | null>(null);
@@ -496,6 +498,15 @@ export function App() {
     void loadInitialData();
   }, [loadInitialData]);
 
+  if (showLanding) {
+    return (
+      <LandingPage
+        directory={directory}
+        onEnterApp={() => setShowLanding(false)}
+      />
+    );
+  }
+
   return (
     <div className="command-viewport">
       <MerapiMap
@@ -542,13 +553,16 @@ export function App() {
           <h1
             className="brand-title"
             aria-label="GEONERVA"
+            title="Kembali ke halaman utama"
+            onClick={() => setShowLanding(true)}
             style={{
               display: "inline-flex",
               alignItems: "baseline",
               fontSize: 22,
               fontWeight: 800,
               letterSpacing: "-0.025em",
-              lineHeight: 1
+              lineHeight: 1,
+              cursor: "pointer"
             }}
           >
             <span>GEONERV</span>

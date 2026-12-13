@@ -21,7 +21,6 @@ def _test_settings(tmp_path: Path) -> Settings:
 def test_nerva_route_hard_constraint_and_baseline_comparison(tmp_path: Path) -> None:
     app = create_app(_test_settings(tmp_path))
     with TestClient(app) as client:
-        # Ketika exclude_hazard_zone=True, semua ruas keluar dari N-KINAHREJO terlarang -> tidak ada rute layak.
         blocked_res = client.post(
             "/api/route",
             json={
@@ -36,8 +35,6 @@ def test_nerva_route_hard_constraint_and_baseline_comparison(tmp_path: Path) -> 
         assert blocked_data["feasible"] is False
         assert "Tidak ada rute layak" in blocked_data["reason"]
 
-        # Jika E-KALIURANG-1 diblokir secara eksplisit dan zona rawan dibuka untuk uji alternatif,
-        # rute tidak boleh memuat E-KALIURANG-1 dan harus membandingkan dengan baseline Dijkstra.
         alt_res = client.post(
             "/api/route",
             json={
@@ -102,7 +99,6 @@ def test_nerva_shadow_isolation_detection_and_validation(tmp_path: Path) -> None
         assert "N-KINAHREJO" in iso_data["isolated_nodes"]
         assert iso_data["is_simulation_scenario"] is True
 
-        # Pastikan setidaknya satu shelter mengalami penurunan simpul terjangkau
         assert any(
             s["reachable_nodes_after"] < s["reachable_nodes_before"]
             and "N-KINAHREJO" in s["newly_unreachable_nodes"]
