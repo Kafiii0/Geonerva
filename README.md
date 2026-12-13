@@ -122,14 +122,3 @@ Hasil per 12 Desember 2026: 11 tes lulus, build berhasil, serta `pip-audit` dan 
 
 - Graf jalan studi, titik pengungsian, dan indikator kerentanan Merapi masih data simulasi.
 - Rekomendasi rute dan barak perlu diverifikasi di lapangan.
-
-## Penggunaan Asisten AI
-
-- **Claude (Anthropic):** penyusunan proposal dan README, audit dependensi, perbaikan atribusi, pembatasan login, dan pembaruan versi.
-- **Lainnya:** _(isi oleh tim)_
-
-## Tim
-
-**Nama tim:** _(isi)_
-**Perguruan tinggi:** _(isi)_
-**Anggota:** _(isi)_
