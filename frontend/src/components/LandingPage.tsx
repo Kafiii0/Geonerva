@@ -19,23 +19,23 @@ const REEL_SCENES: ReelScene[] = [
   {
     id: "home",
     chapter: "01",
-    title: "Pantauan 69 Gunung Api Indonesia",
-    caption: "Status aktivitas resmi, kejadian letusan VEN, peringatan penerbangan VONA, dan sebaran titik panas dalam satu peta.",
+    title: "Pantauan 69 Gunung Api",
+    caption: "Status aktivitas resmi, kejadian letusan VEN, peringatan penerbangan VONA, dan sebaran hotspot dalam satu peta.",
     image: "/preview/shot1_home.png",
     motionClass: "reel-motion-pan-right"
   },
   {
     id: "detail",
     chapter: "02",
-    title: "Laporan Visual, Cuaca & Kegempaan",
-    caption: "Foto kawah terbaru, arah angin real-time, grafik jumlah gempa vulkanik, dan arahan inti dari pos pengamatan.",
+    title: "Visual Kawah, Angin & Kegempaan",
+    caption: "Foto kawah terkini, animasi arah angin real-time, grafik jumlah gempa vulkanik, dan arahan inti pos pengamatan.",
     image: "/preview/shot2_detail.png",
     motionClass: "reel-motion-zoom-in"
   },
   {
     id: "impact",
     chapter: "03",
-    title: "Peta KRB Resmi & Simulasi Zona Dampak",
+    title: "Peta KRB Resmi & Zona Dampak",
     caption: "Lapisan KRB Gunungapi PVMBG seluruh Indonesia dipadukan dengan simulasi zona Kritis, Menengah, dan Waspada.",
     image: "/preview/shot3_impact.png",
     motionClass: "reel-motion-pan-left"
@@ -43,8 +43,8 @@ const REEL_SCENES: ReelScene[] = [
   {
     id: "route",
     chapter: "04",
-    title: "Rute Evakuasi Jalan Raya & Jalur Alternatif",
-    caption: "Cek kerawanan titik awal, temukan rute tercepat menuju barak aman, dan uji skenario jika jalur utama terputus.",
+    title: "Rute Evakuasi & Jalur Alternatif",
+    caption: "Cek kerawanan titik awal, temukan rute jalan raya tercepat menuju barak aman, dan uji skenario jalur terputus.",
     image: "/preview/shot4_route.png",
     motionClass: "reel-motion-zoom-out"
   }
@@ -52,7 +52,7 @@ const REEL_SCENES: ReelScene[] = [
 
 const SCENE_DURATION_MS = 4800;
 
-function GeonervaLogo({ size = 22 }: { size?: number }) {
+function GeonervaLogo({ size = 22, light = false }: { size?: number; light?: boolean }) {
   const iconW = Math.round(size * 0.94);
   const iconH = Math.round(size * 0.89);
   const offsetY = Math.max(1, Math.round(size * 0.07));
@@ -60,7 +60,7 @@ function GeonervaLogo({ size = 22 }: { size?: number }) {
     <span
       className="geonerva-wordmark"
       aria-label="GEONERVA"
-      style={{ fontSize: size }}
+      style={{ fontSize: size, color: light ? "#f8fafc" : "#0b1220" }}
     >
       <span>GEONERV</span>
       <svg
@@ -74,12 +74,12 @@ function GeonervaLogo({ size = 22 }: { size?: number }) {
       >
         <path
           d="M1 21L10.8 4H15.2L25 21H19.8L16.8 15.5L13 12.6L9.2 15.5L6.2 21H1Z"
-          fill="#0F766E"
+          fill={light ? "#14B8A6" : "#0F766E"}
         />
         <path
           d="M10.4 17.5L13 15.2L15.6 17.5L17.2 21H8.8L10.4 17.5Z"
-          fill="#0F172A"
-          fillOpacity="0.18"
+          fill={light ? "#FFFFFF" : "#0F172A"}
+          fillOpacity={light ? "0.22" : "0.18"}
         />
         <path
           d="M11.3 2.4C12.1 1.1 13.9 1.1 14.7 2.4L15.4 3.8H10.6L11.3 2.4Z"
@@ -122,209 +122,256 @@ export function LandingPage({ directory, onEnterApp }: LandingPageProps) {
   const waspadaCount = directory?.counts_by_level["Level II"] ?? 24;
 
   return (
-    <div className="landing-page">
-      <header className="landing-nav">
-        <div className="landing-container landing-nav-inner">
-          <a href="#top" className="landing-brand">
-            <GeonervaLogo size={20} />
+    <div className="lp-root">
+      <header className="lp-nav">
+        <div className="lp-wrap lp-nav-inner">
+          <a href="#top" className="lp-brand-link">
+            <GeonervaLogo size={19} />
           </a>
-
-          <nav className="landing-links" aria-label="Navigasi utama">
-            <a href="#tentang">Tentang</a>
+          <nav className="lp-nav-links" aria-label="Navigasi utama">
             <a href="#pratinjau">Pratinjau</a>
-            <a href="#fitur">Kemampuan</a>
+            <a href="#kemampuan">Kemampuan</a>
+            <a href="#sumber">Sumber Data</a>
           </nav>
-
-          <button type="button" className="landing-cta-sm" onClick={onEnterApp}>
+          <button type="button" className="lp-btn-pill-dark" onClick={onEnterApp}>
             Buka Peta
           </button>
         </div>
       </header>
 
       <main id="top">
-        <section id="tentang" className="landing-hero-center">
-          <div className="landing-container">
-            <div className="landing-brand-hero">
-              <div className="landing-logo-stage">
-                <GeonervaLogo size={64} />
-              </div>
-
-              <h1 className="landing-h1-center">
-                Peta Kesiapsiagaan Gunung Api &amp; Evakuasi Indonesia
-              </h1>
-
-              <p className="landing-lead-center">
-                GEONERVA adalah platform web terbuka untuk memantau aktivitas 69 gunung api
-                Indonesia dari data resmi MAGMA Indonesia (PVMBG), lalu menerjemahkannya menjadi
-                informasi praktis: peta KRB resmi, arah angin, lokasi barak aman, hingga rute
-                evakuasi jalan raya.
-              </p>
-
-              <div className="landing-hero-actions-center">
-                <button type="button" className="landing-cta-primary" onClick={onEnterApp}>
-                  Buka Peta Interaktif
-                </button>
-                <a href="#pratinjau" className="landing-cta-ghost">
-                  Tonton Pratinjau
-                </a>
-              </div>
-
-              <div className="landing-pill-strip" aria-label="Ringkasan status gunung api">
-                <span className="landing-pill">
-                  <strong>{totalVolcanoes}</strong> Gunung Terpantau
-                </span>
-                <span className="landing-pill">
-                  <span className="status-dot" style={{ backgroundColor: "var(--accent-orange)" }} />
-                  Siaga <strong>{siagaCount}</strong>
-                </span>
-                <span className="landing-pill">
-                  <span className="status-dot" style={{ backgroundColor: "var(--accent-gold)" }} />
-                  Waspada <strong>{waspadaCount}</strong>
-                </span>
-                <span className="landing-pill">
-                  Sumber: <strong>MAGMA Indonesia, PVMBG</strong>
-                </span>
-              </div>
+        <section className="lp-hero">
+          <div className="lp-wrap lp-hero-inner">
+            <div className="lp-hero-logo lp-fade-1">
+              <GeonervaLogo size={76} />
             </div>
 
-            <div id="pratinjau" className="reel-frame" aria-label="Pratinjau video interaktif GEONERVA">
-              <div className="reel-viewport">
-                {REEL_SCENES.map((scene, idx) => (
-                  <img
-                    key={scene.id}
-                    src={scene.image}
-                    alt={scene.title}
-                    className={`reel-img ${scene.motionClass} ${idx === sceneIdx ? "active" : ""}`}
-                    style={{ animationPlayState: playing ? "running" : "paused" }}
-                  />
-                ))}
-                <div className="reel-scrim" />
+            <h1 className="lp-hero-title lp-fade-2">
+              Kenali gunung api.<br />
+              <span>Siapkan jalur aman lebih cepat.</span>
+            </h1>
 
-                <div className="reel-topbar">
-                  <span className="reel-live-badge">
-                    <span className="reel-live-dot" />
-                    PRATINJAU APLIKASI
-                  </span>
-                  <button
-                    type="button"
-                    className="reel-play-btn"
-                    onClick={() => setPlaying((p) => !p)}
-                    aria-label={playing ? "Jeda pratinjau" : "Putar pratinjau"}
-                  >
-                    {playing ? (
-                      <>
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                          <rect x="6" y="4" width="4" height="16" rx="1" />
-                          <rect x="14" y="4" width="4" height="16" rx="1" />
-                        </svg>
-                        Jeda
-                      </>
-                    ) : (
-                      <>
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                          <polygon points="6,4 20,12 6,20" />
-                        </svg>
-                        Putar
-                      </>
-                    )}
-                  </button>
-                </div>
+            <p className="lp-hero-sub lp-fade-3">
+              Platform web terbuka yang memadukan laporan resmi MAGMA Indonesia (PVMBG),
+              peta KRB seluruh Indonesia, cuaca real-time, dan rute evakuasi jalan raya nyata.
+            </p>
 
-                <div className="reel-overlay-bottom">
-                  <div className="reel-caption-wrap">
-                    <div className="reel-chapter">
-                      {activeScene.chapter} / 0{REEL_SCENES.length}
-                    </div>
-                    <h2 className="reel-title">{activeScene.title}</h2>
-                    <p className="reel-desc">{activeScene.caption}</p>
-                  </div>
-                  <button type="button" className="reel-enter-btn" onClick={onEnterApp}>
-                    Masuk ke Peta
-                  </button>
-                </div>
-              </div>
+            <div className="lp-hero-actions lp-fade-4">
+              <button type="button" className="lp-btn-primary" onClick={onEnterApp}>
+                Buka Peta Interaktif
+              </button>
+              <a href="#pratinjau" className="lp-btn-secondary">
+                Tonton Pratinjau
+              </a>
+            </div>
 
-              <div className="reel-controls" role="tablist" aria-label="Bab pratinjau">
-                {REEL_SCENES.map((scene, idx) => {
-                  const fillPct = idx < sceneIdx ? 100 : idx === sceneIdx ? progress : 0;
-                  return (
-                    <button
+            <div className="lp-live-bar lp-fade-4" aria-label="Status live gunung api Indonesia">
+              <span className="lp-live-item">
+                <strong>{totalVolcanoes}</strong> Gunung Terpantau
+              </span>
+              <span className="lp-live-sep" />
+              <span className="lp-live-item">
+                <span className="status-dot" style={{ backgroundColor: "#ea580c" }} />
+                Siaga <strong>{siagaCount}</strong>
+              </span>
+              <span className="lp-live-sep" />
+              <span className="lp-live-item">
+                <span className="status-dot" style={{ backgroundColor: "#d97706" }} />
+                Waspada <strong>{waspadaCount}</strong>
+              </span>
+              <span className="lp-live-sep" />
+              <span className="lp-live-item">
+                MAGMA Indonesia, PVMBG
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <section id="pratinjau" className="lp-stage-dark">
+          <div className="lp-wrap">
+            <div className="lp-stage-header">
+              <h2 className="lp-stage-title">Satu peta. Seluruh Indonesia.</h2>
+              <p className="lp-stage-sub">
+                Dari pemantauan kawah hingga rute evakuasi jalan raya dalam satu antarmuka yang bersih.
+              </p>
+            </div>
+
+            <div className="lp-cinema-glow">
+              <div className="reel-frame lp-cinema-frame" aria-label="Pratinjau interaktif GEONERVA">
+                <div className="reel-viewport">
+                  {REEL_SCENES.map((scene, idx) => (
+                    <img
                       key={scene.id}
+                      src={scene.image}
+                      alt={scene.title}
+                      className={`reel-img ${scene.motionClass} ${idx === sceneIdx ? "active" : ""}`}
+                      style={{ animationPlayState: playing ? "running" : "paused" }}
+                    />
+                  ))}
+                  <div className="reel-scrim" />
+
+                  <div className="reel-topbar">
+                    <span className="reel-live-badge">
+                      <span className="reel-live-dot" />
+                      GEONERVA LIVE PREVIEW
+                    </span>
+                    <button
                       type="button"
-                      role="tab"
-                      aria-selected={idx === sceneIdx}
-                      className={`reel-tab-btn ${idx === sceneIdx ? "active" : ""}`}
-                      onClick={() => handleSelectScene(idx)}
+                      className="reel-play-btn"
+                      onClick={() => setPlaying((p) => !p)}
+                      aria-label={playing ? "Jeda pratinjau" : "Putar pratinjau"}
                     >
-                      <span className="reel-progress-track">
-                        <span
-                          className="reel-progress-fill"
-                          style={{ width: `${fillPct}%` }}
-                        />
-                      </span>
-                      <span className="reel-tab-label">
-                        {scene.chapter}. {scene.title}
-                      </span>
+                      {playing ? (
+                        <>
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <rect x="6" y="4" width="4" height="16" rx="1" />
+                            <rect x="14" y="4" width="4" height="16" rx="1" />
+                          </svg>
+                          Jeda
+                        </>
+                      ) : (
+                        <>
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <polygon points="6,4 20,12 6,20" />
+                          </svg>
+                          Putar
+                        </>
+                      )}
                     </button>
-                  );
-                })}
+                  </div>
+
+                  <div className="reel-overlay-bottom">
+                    <div className="reel-caption-wrap">
+                      <div className="reel-chapter">
+                        {activeScene.chapter} / 0{REEL_SCENES.length}
+                      </div>
+                      <h3 className="reel-title">{activeScene.title}</h3>
+                      <p className="reel-desc">{activeScene.caption}</p>
+                    </div>
+                    <button type="button" className="reel-enter-btn" onClick={onEnterApp}>
+                      Coba Langsung
+                    </button>
+                  </div>
+                </div>
+
+                <div className="reel-controls" role="tablist" aria-label="Bab pratinjau">
+                  {REEL_SCENES.map((scene, idx) => {
+                    const fillPct = idx < sceneIdx ? 100 : idx === sceneIdx ? progress : 0;
+                    return (
+                      <button
+                        key={scene.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={idx === sceneIdx}
+                        className={`reel-tab-btn ${idx === sceneIdx ? "active" : ""}`}
+                        onClick={() => handleSelectScene(idx)}
+                      >
+                        <span className="reel-progress-track">
+                          <span
+                            className="reel-progress-fill"
+                            style={{ width: `${fillPct}%` }}
+                          />
+                        </span>
+                        <span className="reel-tab-label">
+                          {scene.chapter}. {scene.title}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section id="fitur" className="landing-section">
-          <div className="landing-container">
-            <h2 className="landing-h2">Apa yang Ada di GEONERVA</h2>
-            <p className="landing-section-sub">
-              Dibangun dengan komponen open-source dan menampilkan data resmi MAGMA Indonesia apa adanya tanpa mengubah status peringatan PVMBG.
-            </p>
-            <div className="landing-feature-grid">
-              <article className="landing-card">
-                <div className="landing-card-num">01</div>
-                <h3>Status Resmi &amp; Peta KRB PVMBG</h3>
+        <section id="kemampuan" className="lp-bento-section">
+          <div className="lp-wrap">
+            <div className="lp-section-head">
+              <h2 className="lp-h2-display">Dirancang untuk kejelasan saat genting.</h2>
+              <p className="lp-h2-sub">
+                Setiap lapisan informasi disusun agar warga, relawan, dan petugas daerah dapat bertindak tanpa kebingungan.
+              </p>
+            </div>
+
+            <div className="lp-bento-grid">
+              <article className="lp-bento-card lp-span-7">
+                <div className="lp-bento-eyebrow">Data Resmi PVMBG</div>
+                <h3>69 Gunung Api &amp; 4 Layer KRB Indonesia</h3>
                 <p>
-                  Menampilkan laporan aktivitas 69 gunung api, foto kawah, grafik kegempaan, letusan VEN, VONA, serta lapisan WMS resmi KRB Gunungapi, Zona Rekomendasi, Gerakan Tanah, dan Gempa Bumi seluruh Indonesia.
+                  Laporan aktivitas harian, foto visual kawah, grafik kegempaan vulkanik, letusan VEN, peringatan penerbangan VONA, hingga lapisan WMS resmi KRB Gunungapi, Zona Rekomendasi, Gerakan Tanah, dan Gempa Bumi.
+                </p>
+                <div className="lp-bento-metrics">
+                  <div>
+                    <strong>{totalVolcanoes}</strong>
+                    <span>Gunung Api</span>
+                  </div>
+                  <div>
+                    <strong>4 Layer</strong>
+                    <span>WMS PVMBG</span>
+                  </div>
+                  <div>
+                    <strong>Live</strong>
+                    <span>VEN &amp; VONA</span>
+                  </div>
+                </div>
+              </article>
+
+              <article className="lp-bento-card lp-bento-dark lp-span-5">
+                <div className="lp-bento-eyebrow">Konteks Lingkungan</div>
+                <h3>Animasi Arah Angin, Gempa &amp; Hotspot</h3>
+                <p>
+                  Partikel arah angin bergerak langsung di peta mengikuti data Open-Meteo, dipadukan dengan gempa terkini BMKG dan deteksi titik panas NASA FIRMS dalam radius 25 km.
                 </p>
               </article>
-              <article className="landing-card">
-                <div className="landing-card-num">02</div>
-                <h3>Konteks Cuaca, Gempa &amp; Hotspot</h3>
+
+              <article className="lp-bento-card lp-span-5">
+                <div className="lp-bento-eyebrow">Kesiapsiagaan</div>
+                <h3>Simulasi Zona Dampak</h3>
                 <p>
-                  Memadukan data pendamping arah angin dan curah hujan (Open-Meteo), gempa terkini (BMKG), serta titik panas permukaan (NASA FIRMS) di sekitar gunung yang dipantau.
+                  Memetakan jangkauan zona Kritis, Menengah, dan Waspada beserta potensi ancaman dan rekomendasi keselamatan bagi warga di sekitar lereng.
+                </p>
+                <div className="lp-zone-pills">
+                  <span className="lp-zone-pill high">Zona Kritis</span>
+                  <span className="lp-zone-pill mid">Zona Menengah</span>
+                  <span className="lp-zone-pill low">Zona Waspada</span>
+                </div>
+              </article>
+
+              <article className="lp-bento-card lp-span-7">
+                <div className="lp-bento-eyebrow">Evakuasi &amp; Barak</div>
+                <h3>Rute Jalan Raya Nyata &amp; Simulasi Jalur Putus</h3>
+                <p>
+                  Pilih titik warga di peta untuk memeriksa kerawanan KRB, menghitung rute kendaraan tercepat menuju barak aman, menguji rute alternatif apabila jalur utama terputus, serta melihat kontak darurat BPBD setempat.
                 </p>
               </article>
-              <article className="landing-card">
-                <div className="landing-card-num">03</div>
-                <h3>Rute Evakuasi &amp; Simulasi Jalur Putus</h3>
-                <p>
-                  Menghitung jalur kendaraan di jalan raya nyata menuju barak aman di luar radius bahaya, memeriksa kerawanan titik awal, dan menguji rute alternatif jika jalur utama terputus.
-                </p>
-              </article>
-              <article className="landing-card">
-                <div className="landing-card-num">04</div>
-                <h3>Rekomendasi Barak &amp; Kontak BPBD</h3>
-                <p>
-                  Membantu memetakan titik barak yang terhubung jalan raya, memperlihatkan prioritas kerentanan wilayah, serta menyediakan nomor darurat BPBD setempat dan layanan nasional.
-                </p>
-              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="sumber" className="lp-sources-section">
+          <div className="lp-wrap">
+            <h2 className="lp-sources-title">Sumber Data Terbuka &amp; Resmi</h2>
+            <div className="lp-sources-row">
+              <span>MAGMA Indonesia (PVMBG)</span>
+              <span>BMKG TEWS</span>
+              <span>Open-Meteo</span>
+              <span>NASA FIRMS</span>
+              <span>OpenStreetMap / OSRM</span>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="landing-footer">
-        <div className="landing-container landing-footer-inner">
-          <div>
-            <div className="landing-footer-brand">
-              <GeonervaLogo size={18} />
-            </div>
-            <p className="landing-footer-note">
-              Sumber data kebencanaan geologi: MAGMA Indonesia, PVMBG (Kementerian ESDM). Aplikasi ini bukan kanal peringatan resmi PVMBG; fitur simulasi dampak dan rekomendasi jalur berfungsi sebagai alat bantu kesiapsiagaan.
+      <footer className="lp-footer">
+        <div className="lp-wrap lp-footer-inner">
+          <div className="lp-footer-left">
+            <GeonervaLogo size={20} />
+            <p className="lp-footer-note">
+              Status resmi aktivitas gunung api bersumber dari MAGMA Indonesia, PVMBG (Kementerian ESDM). Aplikasi ini bukan kanal peringatan resmi PVMBG; seluruh simulasi zona, rekomendasi barak, dan rute merupakan alat bantu kesiapsiagaan.
             </p>
           </div>
-          <button type="button" className="landing-cta-primary" onClick={onEnterApp}>
-            Buka Peta Sekarang
+          <button type="button" className="lp-btn-primary" onClick={onEnterApp}>
+            Mulai Pantau Sekarang
           </button>
         </div>
       </footer>
