@@ -1,3 +1,4 @@
+import os
 from functools import lru_cache
 from pathlib import Path
 from pydantic import Field, field_validator
@@ -32,7 +33,13 @@ class Settings(BaseSettings):
     magma_cache_ttl_seconds: int = Field(default=60, ge=3)
     magma_request_timeout_seconds: float = Field(default=8.0, gt=0)
 
-    database_path: str = "./data/geonerva.db"
+    database_path: str = Field(
+        default_factory=lambda: (
+            "/tmp/geonerva.db"
+            if os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV")
+            else "./data/geonerva.db"
+        )
+    )
     study_graph_path: str = "./data/merapi_graph.geojson"
     shelters_path: str = "./data/merapi_shelters.geojson"
     vulnerability_path: str = "./data/merapi_vulnerability.json"
